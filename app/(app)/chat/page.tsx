@@ -121,7 +121,7 @@ export default function ChatPage() {
         </div>
         <Button
           size="sm"
-          className="gap-2 bg-gradient-to-r from-pink-500 to-rose-500 text-white shadow-md hover:shadow-lg transition-all"
+          className="gap-2 rounded-lg shadow-sm hover:shadow-md transition-all"
           onClick={() => setMamaOpen(true)}
         >
           🎙️ Talk to MamaCare
@@ -293,7 +293,7 @@ export default function ChatPage() {
           </DialogHeader>
           <div className="w-full" style={{ height: 600 }}>
             <iframe
-              src="https://9a7f-138-238-254-99.ngrok-free.app/conversation"
+              src="/api/mamacare"
               className="h-full w-full border-0"
               allow="microphone; camera; autoplay"
               title="MamaCare Voice Assistant"

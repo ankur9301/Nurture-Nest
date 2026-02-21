@@ -1,0 +1,20 @@
+import { NextRequest } from "next/server"
+
+export async function GET(req: NextRequest) {
+  const response = await fetch(
+    "https://inartistic-cristopher-certifiable.ngrok-free.dev/conversation",
+    {
+      headers: {
+        "ngrok-skip-browser-warning": "true",
+      },
+    }
+  )
+
+  const html = await response.text()
+
+  return new Response(html, {
+    headers: {
+      "Content-Type": "text/html",
+    },
+  })
+}
