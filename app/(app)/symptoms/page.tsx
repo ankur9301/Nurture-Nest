@@ -33,6 +33,8 @@ import {
   BarChart,
   Bar,
 } from "recharts"
+import { VitalsCharts } from "@/components/dashboard/vitals-charts"
+import { SelfLogPanel } from "@/components/dashboard/self-log-panel"
 
 export default function SymptomsPage() {
   const { user } = useAuth()
@@ -138,9 +140,8 @@ export default function SymptomsPage() {
             >
               <CardContent className="flex items-start gap-3 py-4">
                 <AlertTriangle
-                  className={`h-5 w-5 shrink-0 ${
-                    alert.severity === "critical" ? "text-destructive" : "text-warning"
-                  }`}
+                  className={`h-5 w-5 shrink-0 ${alert.severity === "critical" ? "text-destructive" : "text-warning"
+                    }`}
                 />
                 <div className="flex flex-col gap-1">
                   <p className="text-sm font-semibold text-foreground">{alert.message}</p>
@@ -151,6 +152,9 @@ export default function SymptomsPage() {
           ))}
         </div>
       )}
+
+      {/* Health Vitals from wearable/server */}
+      <VitalsCharts />
 
       <div className="grid gap-6 lg:grid-cols-2">
         {/* Log form */}
