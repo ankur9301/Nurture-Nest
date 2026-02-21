@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>MamaCare — Your Pregnancy Companion</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Nunito:wght@400;600;700&display=swap');
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --pink-50:  #fdf2f8;
+      --pink-100: #fce7f3;
+      --pink-200: #fbcfe8;
+      --pink-300: #f9a8d4;
+      --pink-400: #f472b6;
+      --pink-500: #ec4899;
+      --pink-600: #db2777;
+      --purple-50:  #faf5ff;
+      --purple-100: #f3e8ff;
+      --purple-200: #e9d5ff;
+      --purple-400: #c084fc;
+      --purple-500: #a855f7;
+      --rose-50:  #fff1f2;
+      --rose-100: #ffe4e6;
+      --warm-50:  #fffbeb;
+      --warm-100: #fef3c7;
+      --sage-50:  #f0fdf4;
+      --sage-100: #dcfce7;
+      --sage-400: #4ade80;
+      --sage-500: #22c55e;
+      --text:     #3f3f46;
+      --text-light: #71717a;
+      --text-muted: #a1a1aa;
+      --white:    #ffffff;
+      --bg:       #fefcfb;
+      --card-bg:  #ffffff;
+    }
+
+    body {
+      font-family: 'Nunito', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      background-image:
+        radial-gradient(ellipse at 20% 0%, rgba(252,231,243,.4) 0%, transparent 60%),
+        radial-gradient(ellipse at 80% 100%, rgba(243,232,255,.4) 0%, transparent 60%);
+      color: var(--text);
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    /* ── Header ──────────────────────────── */
+    .header {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 14px 20px;
+      background: var(--white);
+      border-bottom: 1px solid var(--pink-100);
+      box-shadow: 0 1px 8px rgba(236,72,153,.06);
+    }
+    .header-left {
+      display: flex; align-items: center; gap: 10px;
+    }
+    .header-avatar {
+      width: 38px; height: 38px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--pink-200), var(--purple-200));
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.2rem;
+    }
+    .header-info h1 {
+      font-size: .95rem; font-weight: 700; color: var(--text);
+      line-height: 1.2;
+    }
+    .header-info .status {
+      font-size: .72rem; color: var(--text-muted);
+      display: flex; align-items: center; gap: 5px;
+    }
+    .status-dot {
+      width: 6px; height: 6px; border-radius: 50%;
+      background: var(--text-muted); transition: background .3s;
+      display: inline-block;
+    }
+    .status-dot.connected { background: var(--sage-500); animation: pulse 2s infinite; }
+    .status-dot.speaking  { background: var(--pink-500); animation: pulse .7s infinite; }
+    .status-dot.connecting { background: var(--warm-100); animation: pulse .5s infinite; }
+    .status-dot.error     { background: #ef4444; }
+
+    @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:.35} }
+
+    .btn-end {
+      background: var(--rose-50); border: 1px solid var(--rose-100);
+      color: var(--pink-600); padding: 6px 14px;
+      border-radius: 20px; cursor: pointer; font-size: .78rem;
+      font-weight: 600; font-family: inherit;
+      transition: background .2s, border-color .2s;
+    }
+    .btn-end:hover { background: var(--rose-100); border-color: var(--pink-300); }
+
+    /* ── Chat area ───────────────────────── */
+    .chat-area {
+      flex: 1; overflow-y: auto; padding: 20px 16px;
+      display: flex; flex-direction: column; gap: 10px;
+      scroll-behavior: smooth;
+    }
+    .chat-area::-webkit-scrollbar { width: 3px; }
+    .chat-area::-webkit-scrollbar-thumb { background: var(--pink-200); border-radius: 3px; }
+
+    /* Welcome state */
+    .welcome {
+      flex: 1; display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      text-align: center; padding: 20px;
+    }
+    .welcome-icon {
+      width: 80px; height: 80px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--pink-100), var(--purple-100));
+      display: flex; align-items: center; justify-content: center;
+      font-size: 2.2rem; margin-bottom: 16px;
+      box-shadow: 0 8px 30px rgba(236,72,153,.12);
+    }
+    .welcome h2 {
+      font-size: 1.2rem; font-weight: 700; color: var(--text);
+      margin-bottom: 6px;
+    }
+    .welcome p {
+      font-size: .88rem; color: var(--text-light); line-height: 1.5;
+      max-width: 280px;
+    }
+    .welcome-tips {
+      margin-top: 18px;
+      display: flex; flex-direction: column; gap: 8px;
+      width: 100%; max-width: 300px;
+    }
+    .tip {
+      background: var(--white);
+      border: 1px solid var(--pink-100);
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-size: .8rem;
+      color: var(--text-light);
+      text-align: left;
+      display: flex; align-items: center; gap: 8px;
+      box-shadow: 0 1px 4px rgba(0,0,0,.03);
+    }
+    .tip-icon { font-size: 1rem; flex-shrink: 0; }
+
+    /* Messages */
+    .msg {
+      max-width: 85%; padding: 12px 16px; border-radius: 18px;
+      font-size: .88rem; line-height: 1.55;
+      animation: msgIn .3s ease;
+    }
+    @keyframes msgIn {
+      from { opacity: 0; transform: translateY(8px) scale(.97); }
+      to   { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .msg.agent {
+      align-self: flex-start;
+      background: var(--white);
+      border: 1px solid var(--pink-100);
+      border-bottom-left-radius: 6px;
+      box-shadow: 0 1px 6px rgba(236,72,153,.06);
+    }
+    .msg.user {
+      align-self: flex-end;
+      background: linear-gradient(135deg, var(--pink-400), var(--purple-400));
+      color: var(--white);
+      border-bottom-right-radius: 6px;
+      box-shadow: 0 2px 8px rgba(236,72,153,.2);
+    }
+    .msg .label {
+      font-size: .65rem; font-weight: 700; text-transform: uppercase;
+      letter-spacing: .06em; margin-bottom: 3px;
+    }
+    .msg.agent .label { color: var(--pink-400); }
+    .msg.user  .label { color: rgba(255,255,255,.7); }
+
+    /* Typing indicator */
+    .typing-indicator {
+      display: none; align-self: flex-start;
+      padding: 12px 18px; background: var(--white);
+      border: 1px solid var(--pink-100); border-radius: 18px;
+      border-bottom-left-radius: 6px;
+      box-shadow: 0 1px 6px rgba(236,72,153,.06);
+    }
+    .typing-indicator.visible { display: flex; gap: 4px; align-items: center; }
+    .typing-indicator .dot {
+      width: 7px; height: 7px; border-radius: 50%;
+      background: var(--pink-300);
+      animation: typingBounce 1.4s ease-in-out infinite;
+    }
+    .typing-indicator .dot:nth-child(2) { animation-delay: .15s; }
+    .typing-indicator .dot:nth-child(3) { animation-delay: .3s; }
+    @keyframes typingBounce {
+      0%,60%,100% { transform: translateY(0); opacity:.4; }
+      30%         { transform: translateY(-6px); opacity:1; }
+    }
+
+    /* ── Controls ────────────────────────── */
+    .controls {
+      padding: 16px 20px 24px;
+      display: flex; flex-direction: column; align-items: center; gap: 10px;
+      background: var(--white);
+      border-top: 1px solid var(--pink-100);
+      box-shadow: 0 -2px 12px rgba(236,72,153,.04);
+    }
+
+    /* Visualizer */
+    .visualizer {
+      display: flex; align-items: center; justify-content: center;
+      gap: 3px; height: 24px;
+    }
+    .visualizer .bar {
+      width: 3px; border-radius: 2px;
+      transition: height .08s ease; height: 4px;
+      background: var(--pink-300);
+    }
+
+    /* Mic button */
+    .mic-btn {
+      width: 68px; height: 68px; border-radius: 50%; border: none;
+      background: linear-gradient(135deg, var(--pink-400), var(--purple-400));
+      color: var(--white);
+      cursor: pointer; display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 4px 20px rgba(236,72,153,.3);
+      transition: transform .15s, box-shadow .15s, opacity .2s;
+      position: relative;
+    }
+    .mic-btn:hover:not(:disabled) {
+      transform: scale(1.06);
+      box-shadow: 0 6px 30px rgba(236,72,153,.4);
+    }
+    .mic-btn:disabled { opacity: .4; cursor: not-allowed; transform: none; box-shadow: none; }
+    .mic-btn.active {
+      background: linear-gradient(135deg, #fb7185, #f472b6);
+      box-shadow: 0 4px 20px rgba(244,114,182,.4);
+    }
+
+    .mic-ring {
+      position: absolute; width: 68px; height: 68px; border-radius: 50%;
+      border: 2px solid var(--pink-300);
+      animation: ring-expand 2s ease-out infinite;
+      pointer-events: none; display: none;
+    }
+    .mic-btn.active .mic-ring { display: block; }
+    .mic-btn.active .mic-ring:nth-child(2) { animation-delay: .6s; }
+    @keyframes ring-expand { 0%{transform:scale(1);opacity:.5} 100%{transform:scale(1.9);opacity:0} }
+
+    .controls-label {
+      font-size: .78rem; color: var(--text-muted); font-weight: 500;
+    }
+
+    /* ── Responsive ──────────────────────── */
+    @media (max-width: 480px) {
+      .header { padding: 12px 14px; }
+      .chat-area { padding: 16px 12px; }
+      .controls { padding: 14px 16px 20px; }
+      .mic-btn { width: 62px; height: 62px; }
+      .mic-ring { width: 62px; height: 62px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <div class="header">
+    <div class="header-left">
+      <div class="header-avatar">🤰</div>
+      <div class="header-info">
+        <h1>MamaCare</h1>
+        <div class="status">
+          <span class="status-dot" id="statusDot"></span>
+          <span id="statusText">Ready to chat</span>
+        </div>
+      </div>
+    </div>
+    <button class="btn-end" onclick="endConversation()">End Chat</button>
+  </div>
+
+  <!-- Chat area -->
+  <div class="chat-area" id="chatArea">
+    <div class="welcome" id="welcomeState">
+      <div class="welcome-icon">🌸</div>
+      <h2>Hi there, Mama! 💕</h2>
+      <p>I'm here to listen and help you through your pregnancy journey. Tap the mic and talk to me naturally.</p>
+      <div class="welcome-tips">
+        <div class="tip"><span class="tip-icon">💬</span> Ask me about symptoms, nutrition, or exercises</div>
+        <div class="tip"><span class="tip-icon">🩺</span> I can help you prepare questions for your doctor</div>
+        <div class="tip"><span class="tip-icon">💤</span> Need relaxation tips? Just ask!</div>
+      </div>
+    </div>
+
+    <!-- Typing indicator -->
+    <div class="typing-indicator" id="typingIndicator">
+      <div class="dot"></div><div class="dot"></div><div class="dot"></div>
+    </div>
+  </div>
+
+  <!-- Controls -->
+  <div class="controls">
+    <div class="visualizer" id="visualizer">
+      <div class="bar"></div><div class="bar"></div><div class="bar"></div>
+      <div class="bar"></div><div class="bar"></div><div class="bar"></div>
+      <div class="bar"></div><div class="bar"></div><div class="bar"></div>
+      <div class="bar"></div><div class="bar"></div>
+    </div>
+    <button class="mic-btn" id="micBtn" onclick="toggleConversation()">
+      <span class="mic-ring"></span>
+      <span class="mic-ring"></span>
+      <svg id="micIcon" width="26" height="26" fill="currentColor" viewBox="0 0 24 24">
+        <path d="M12 15c1.66 0 3-1.34 3-3V6c0-1.66-1.34-3-3-3S9 4.34 9 6v6c0 1.66 1.34 3 3 3z"/>
+        <path d="M17 12c0 2.76-2.24 5-5 5s-5-2.24-5-5H5c0 3.53 2.61 6.43 6 6.92V22h2v-3.08c3.39-.49 6-3.39 6-6.92h-2z"/>
+      </svg>
+    </button>
+    <span class="controls-label" id="controlsLabel">Tap to start talking 🎙️</span>
+  </div>
+
+<script>
+// ── State ─────────────────────────────────────────────
+let ws              = null;
+let inputContext    = null;   // For mic capture (16kHz)
+let outputContext   = null;   // For audio playback (device native rate)
+let mediaStream     = null;
+let sourceNode      = null;
+let scriptProcessor = null;
+let isConnected     = false;
+let nextPlayTime    = 0;
+let agentMsgEl      = null;
+let userMsgEl       = null;
+let isSpeaking      = false;
+
+const SIGNED_URL_ENDPOINT = '/api/signed-url';
+const INPUT_SAMPLE_RATE   = 16000;
+
+// DOM
+const micBtn           = document.getElementById('micBtn');
+const statusDot        = document.getElementById('statusDot');
+const statusText       = document.getElementById('statusText');
+const chatArea         = document.getElementById('chatArea');
+const welcomeState     = document.getElementById('welcomeState');
+const controlsLabel    = document.getElementById('controlsLabel');
+const bars             = document.querySelectorAll('.visualizer .bar');
+const typingIndicator  = document.getElementById('typingIndicator');
+
+// ── Toggle ────────────────────────────────────────────
+function toggleConversation() {
+  if (isConnected) endConversation();
+  else startConversation();
+}
+
+// ── Start conversation ────────────────────────────────
+async function startConversation() {
+  try {
+    setStatus('connecting', 'Connecting…');
+    micBtn.disabled = true;
+
+    // 1. Get signed WebSocket URL
+    const res  = await fetch(SIGNED_URL_ENDPOINT);
+    const json = await res.json();
+    if (json.error) throw new Error(json.error);
+    const signedUrl = json.signed_url;
+    if (!signedUrl) throw new Error('No signed_url returned');
+
+    // 2. Get microphone
+    mediaStream = await navigator.mediaDevices.getUserMedia({
+      audio: { channelCount: 1, echoCancellation: true, noiseSuppression: true, autoGainControl: true }
+    });
+
+    // 3. Separate audio contexts: input at 16kHz, output at device native rate
+    inputContext  = new (window.AudioContext || window.webkitAudioContext)({ sampleRate: INPUT_SAMPLE_RATE });
+    outputContext = new (window.AudioContext || window.webkitAudioContext)();
+
+    // Resume contexts (required by browsers after user gesture)
+    await inputContext.resume();
+    await outputContext.resume();
+
+    sourceNode       = inputContext.createMediaStreamSource(mediaStream);
+    scriptProcessor  = inputContext.createScriptProcessor(4096, 1, 1);
+    sourceNode.connect(scriptProcessor);
+    scriptProcessor.connect(inputContext.destination);
+
+    // 4. Connect WebSocket
+    ws = new WebSocket(signedUrl);
+
+    ws.onopen = () => {
+      isConnected = true;
+      micBtn.disabled = false;
+      micBtn.classList.add('active');
+      setStatus('connected', 'Listening…');
+      controlsLabel.textContent = 'Tap to end 🛑';
+      if (welcomeState) welcomeState.style.display = 'none';
+
+      // ★ Send initiation — let the agent's own config handle everything
+      ws.send(JSON.stringify({
+        type: 'conversation_initiation_client_data',
+      }));
+
+      // Stream mic audio
+      scriptProcessor.onaudioprocess = (e) => {
+        if (!isConnected || !ws || ws.readyState !== WebSocket.OPEN) return;
+        const inputData = e.inputBuffer.getChannelData(0);
+        const pcm16     = float32ToPcm16(inputData);
+        const b64       = arrayBufferToBase64(pcm16.buffer);
+        ws.send(JSON.stringify({ user_audio_chunk: b64 }));
+
+        // Visualizer
+        const rms = Math.sqrt(inputData.reduce((s, v) => s + v * v, 0) / inputData.length);
+        updateVisualizer(rms * 5);
+      };
+    };
+
+    ws.onmessage = (event) => {
+      try { handleMessage(JSON.parse(event.data)); }
+      catch (err) { console.warn('[MamaCare] Parse error:', err); }
+    };
+
+    ws.onerror = () => setStatus('error', 'Connection error 😔');
+
+    ws.onclose = (event) => {
+      cleanUp();
+      setStatus('idle', 'Chat ended');
+      controlsLabel.textContent = 'Tap to reconnect 🎙️';
+    };
+
+  } catch (err) {
+    console.error('[MamaCare] Start failed:', err);
+    setStatus('error', err.message || 'Could not connect');
+    micBtn.disabled = false;
+    cleanUp();
+  }
+}
+
+// ── Handle messages ───────────────────────────────────
+function handleMessage(msg) {
+  switch (msg.type) {
+
+    // Keepalive — MUST reply
+    case 'ping': {
+      const eid = msg.ping_event?.event_id;
+      const ms  = msg.ping_event?.ping_ms || 0;
+      setTimeout(() => {
+        if (ws && ws.readyState === WebSocket.OPEN)
+          ws.send(JSON.stringify({ type: 'pong', event_id: eid }));
+      }, ms);
+      break;
+    }
+
+    // Agent audio
+    case 'audio': {
+      const b64 = msg.audio_event?.audio_base_64;
+      const sr  = msg.audio_event?.sample_rate || 16000;
+      if (b64) {
+        playAudioChunk(b64, sr);
+        isSpeaking = true;
+        setStatus('speaking', 'MamaCare is talking…');
+        typingIndicator.classList.remove('visible');
+      }
+      break;
+    }
+
+    // Agent text
+    case 'agent_response': {
+      const text = msg.agent_response_event?.agent_response || '';
+      typingIndicator.classList.remove('visible');
+
+      // Speaker changed from user → agent: finalize user bubble, start fresh agent bubble
+      if (userMsgEl) userMsgEl = null;
+
+      if (!agentMsgEl) {
+        agentMsgEl = addMessage('agent', text);
+      } else {
+        agentMsgEl.querySelector('.text').textContent = text;
+      }
+      scrollToBottom();
+      break;
+    }
+
+    // Correction
+    case 'agent_response_correction': {
+      const corrected = msg.agent_response_correction_event?.corrected_agent_response || '';
+      if (agentMsgEl) agentMsgEl.querySelector('.text').textContent = corrected;
+      break;
+    }
+
+    // User transcript
+    case 'user_transcript': {
+      const text = msg.user_transcription_event?.user_transcript || '';
+      const isFinal = msg.user_transcription_event?.is_final !== false;
+
+      // Speaker changed from agent → user: finalize agent bubble, start fresh user bubble
+      if (agentMsgEl) {
+        agentMsgEl = null;
+      }
+
+      if (!userMsgEl) {
+        userMsgEl = addMessage('user', text);
+      } else {
+        userMsgEl.querySelector('.text').textContent = text;
+      }
+
+      // When transcript is final, lock this bubble so the next utterance creates a new one
+      if (isFinal) {
+        userMsgEl = null;
+        typingIndicator.classList.add('visible');
+      }
+      scrollToBottom();
+      break;
+    }
+
+    // Interruption
+    case 'interruption': {
+      isSpeaking = false;
+      setStatus('connected', 'Listening…');
+      agentMsgEl = null;
+      break;
+    }
+
+    // Conversation init metadata
+    case 'conversation_initiation_metadata': {
+      console.log('[MamaCare] Session started:', msg);
+      break;
+    }
+
+    // Turn lifecycle
+    case 'turn_started': {
+      // New turn: ensure fresh bubbles for both speakers
+      agentMsgEl = null;
+      userMsgEl  = null;
+      break;
+    }
+
+    case 'turn_ended': {
+      isSpeaking = false;
+      setStatus('connected', 'Listening…');
+      // Finalize both so next exchange creates new bubbles
+      agentMsgEl = null;
+      userMsgEl  = null;
+      typingIndicator.classList.remove('visible');
+      break;
+    }
+
+    default: break;
+  }
+}
+
+// ── Play audio ────────────────────────────────────────
+function playAudioChunk(base64Audio, sampleRate) {
+  if (!outputContext) return;
+
+  // Ensure output context is running
+  if (outputContext.state === 'suspended') outputContext.resume();
+
+  const pcmBytes = base64ToArrayBuffer(base64Audio);
+  const pcm16    = new Int16Array(pcmBytes);
+  const float32  = new Float32Array(pcm16.length);
+  for (let i = 0; i < pcm16.length; i++) float32[i] = pcm16[i] / 32768;
+
+  // Resample from agent's sample rate to output context's native rate
+  const outputRate = outputContext.sampleRate;
+  let buffer;
+  if (sampleRate !== outputRate) {
+    const ratio = outputRate / sampleRate;
+    const newLen = Math.round(float32.length * ratio);
+    const resampled = new Float32Array(newLen);
+    for (let i = 0; i < newLen; i++) {
+      const srcIdx = i / ratio;
+      const idx = Math.floor(srcIdx);
+      const frac = srcIdx - idx;
+      const s0 = float32[Math.min(idx, float32.length - 1)];
+      const s1 = float32[Math.min(idx + 1, float32.length - 1)];
+      resampled[i] = s0 + frac * (s1 - s0);
+    }
+    buffer = outputContext.createBuffer(1, newLen, outputRate);
+    buffer.getChannelData(0).set(resampled);
+  } else {
+    buffer = outputContext.createBuffer(1, float32.length, sampleRate);
+    buffer.getChannelData(0).set(float32);
+  }
+
+  const source = outputContext.createBufferSource();
+  source.buffer = buffer;
+  source.connect(outputContext.destination);
+
+  const now = outputContext.currentTime;
+  if (nextPlayTime < now) nextPlayTime = now;
+  source.start(nextPlayTime);
+  nextPlayTime += buffer.duration;
+
+  source.onended = () => {
+    if (outputContext && outputContext.currentTime >= nextPlayTime - 0.05) {
+      isSpeaking = false;
+      setStatus('connected', 'Listening…');
+    }
+  };
+}
+
+// ── End conversation ──────────────────────────────────
+function endConversation() {
+  if (ws && ws.readyState === WebSocket.OPEN) ws.close();
+  cleanUp();
+  setStatus('idle', 'Chat ended');
+  controlsLabel.textContent = 'Tap to start again 🎙️';
+
+  // Close the popup/window if opened via window.open or iframe
+  setTimeout(() => {
+    if (window.opener) {
+      window.close();
+    } else if (window.parent !== window) {
+      window.parent.postMessage({ type: 'mamacare-close' }, '*');
+    }
+  }, 500);
+}
+
+function cleanUp() {
+  isConnected = false;
+  isSpeaking  = false;
+  micBtn.classList.remove('active');
+  micBtn.disabled = false;
+  nextPlayTime = 0;
+  typingIndicator.classList.remove('visible');
+
+  if (scriptProcessor) { scriptProcessor.disconnect(); scriptProcessor = null; }
+  if (sourceNode)      { sourceNode.disconnect(); sourceNode = null; }
+  if (mediaStream)     { mediaStream.getTracks().forEach(t => t.stop()); mediaStream = null; }
+  if (inputContext && inputContext.state !== 'closed') {
+    inputContext.close().catch(() => {});
+    inputContext = null;
+  }
+  if (outputContext && outputContext.state !== 'closed') {
+    outputContext.close().catch(() => {});
+    outputContext = null;
+  }
+  ws = null;
+  agentMsgEl = null;
+  userMsgEl  = null;
+  resetVisualizer();
+}
+
+// ── UI helpers ────────────────────────────────────────
+function setStatus(type, text) {
+  statusDot.className = 'status-dot ' + (type === 'idle' ? '' : type);
+  statusText.textContent = text;
+}
+
+function addMessage(role, text) {
+  const div = document.createElement('div');
+  div.className = 'msg ' + role;
+  const label = role === 'agent' ? '🌸 MamaCare' : '🤰 You';
+  div.innerHTML = `<div class="label">${label}</div><div class="text">${escapeHtml(text)}</div>`;
+  // Insert before typing indicator
+  chatArea.insertBefore(div, typingIndicator);
+  scrollToBottom();
+  return div;
+}
+
+function escapeHtml(str) {
+  const d = document.createElement('div');
+  d.textContent = str;
+  return d.innerHTML;
+}
+
+function scrollToBottom() {
+  requestAnimationFrame(() => chatArea.scrollTop = chatArea.scrollHeight);
+}
+
+function updateVisualizer(level) {
+  const c = Math.min(level, 1);
+  bars.forEach((bar, i) => {
+    const offset = Math.sin(Date.now() / 140 + i * .6) * .3 + .5;
+    bar.style.height = (4 + c * offset * 22) + 'px';
+    bar.style.background = isSpeaking
+      ? `hsl(${330 + i * 4}, 70%, 65%)`
+      : `hsl(${330 + i * 4}, 60%, 75%)`;
+  });
+}
+function resetVisualizer() {
+  bars.forEach(b => { b.style.height = '4px'; b.style.background = ''; });
+}
+
+// ── Audio utils ───────────────────────────────────────
+function float32ToPcm16(f32) {
+  const pcm = new Int16Array(f32.length);
+  for (let i = 0; i < f32.length; i++) {
+    const s = Math.max(-1, Math.min(1, f32[i]));
+    pcm[i] = s < 0 ? s * 0x8000 : s * 0x7FFF;
+  }
+  return pcm;
+}
+
+function arrayBufferToBase64(buf) {
+  const bytes = new Uint8Array(buf);
+  let bin = '';
+  for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+  return btoa(bin);
+}
+
+function base64ToArrayBuffer(b64) {
+  const bin = atob(b64);
+  const bytes = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+  return bytes.buffer;
+}
+</script>
+</body>
+</html>
