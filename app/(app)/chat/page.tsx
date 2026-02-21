@@ -4,6 +4,12 @@ import { useState, useRef, useEffect } from "react"
 import { mockSendMessage } from "@/services/ai-service"
 import type { ChatMessage } from "@/types"
 import { Card, CardContent } from "@/components/ui/card"
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { ScrollArea } from "@/components/ui/scroll-area"
@@ -34,6 +40,7 @@ export default function ChatPage() {
   const [input, setInput] = useState("")
   const [isTyping, setIsTyping] = useState(false)
   const [showEscalation, setShowEscalation] = useState(false)
+  const [mamaOpen, setMamaOpen] = useState(false)
   const scrollRef = useRef<HTMLDivElement>(null)
   const inputRef = useRef<HTMLInputElement>(null)
 
@@ -105,11 +112,20 @@ export default function ChatPage() {
 
   return (
     <div className="flex flex-col gap-4 pb-24 md:pb-6">
-      <div className="flex flex-col gap-1">
-        <h1 className="text-2xl font-bold text-foreground">AI Health Assistant</h1>
-        <p className="text-muted-foreground">
-          Ask questions about your pregnancy, symptoms, and wellness
-        </p>
+      <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex flex-col gap-1">
+          <h1 className="text-2xl font-bold text-foreground">AI Health Assistant</h1>
+          <p className="text-muted-foreground">
+            Ask questions about your pregnancy, symptoms, and wellness
+          </p>
+        </div>
+        <Button
+          size="sm"
+          className="gap-2 bg-gradient-to-r from-pink-500 to-rose-500 text-white shadow-md hover:shadow-lg transition-all"
+          onClick={() => setMamaOpen(true)}
+        >
+          🎙️ Talk to MamaCare
+        </Button>
       </div>
 
       {/* Escalation banner */}
@@ -266,6 +282,25 @@ export default function ChatPage() {
         This AI assistant provides general pregnancy information only. It is not a substitute
         for professional medical advice. Always consult your healthcare provider.
       </p>
+
+      {/* MamaCare Voice Popup */}
+      <Dialog open={mamaOpen} onOpenChange={setMamaOpen}>
+        <DialogContent className="sm:max-w-[460px] p-0 overflow-hidden">
+          <DialogHeader className="px-6 pt-5 pb-3">
+            <DialogTitle className="flex items-center gap-2 text-foreground">
+              🎙️ Talk to MamaCare
+            </DialogTitle>
+          </DialogHeader>
+          <div className="w-full" style={{ height: 600 }}>
+            <iframe
+              src="https://9a7f-138-238-254-99.ngrok-free.app/conversation"
+              className="h-full w-full border-0"
+              allow="microphone; camera; autoplay"
+              title="MamaCare Voice Assistant"
+            />
+          </div>
+        </DialogContent>
+      </Dialog>
     </div>
   )
 }

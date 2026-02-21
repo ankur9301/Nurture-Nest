@@ -60,6 +60,21 @@ export interface Appointment {
   notes?: string
 }
 
+export interface Doctor {
+  id: string
+  name: string
+  specialization: "OB-GYN" | "Midwife" | "Maternal-Fetal Medicine" | "Pediatrician" | "Lactation Consultant" | "Doula"
+  hospital: string
+  location: string
+  inArea: boolean
+  rating: number
+  reviewCount: number
+  yearsExperience: number
+  availableDays: string[]
+  avatarInitials: string
+  bio: string
+}
+
 export interface CommunityPost {
   id: string
   channelId: string
