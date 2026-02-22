@@ -444,7 +444,7 @@ export default function AppointmentsPage() {
         </Tabs>
       )}
 
-      {/* Booking Dialog */}
+      {/* Booking Dialogs */}
       <Dialog open={bookingOpen} onOpenChange={setBookingOpen}>
         <DialogContent className="sm:max-w-md">
           <DialogHeader>
