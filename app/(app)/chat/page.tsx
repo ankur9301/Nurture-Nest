@@ -12,8 +12,7 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog"
 import { Button } from "@/components/ui/button"
-import { Input } from "@/components/ui/input"
-import { ScrollArea } from "@/components/ui/scroll-area"
+import { Textarea } from "@/components/ui/textarea"
 import { Skeleton } from "@/components/ui/skeleton"
 import {
   MessageCircle,
@@ -33,7 +32,7 @@ export default function ChatPage() {
   const [showEscalation, setShowEscalation] = useState(false)
   const [mamaOpen, setMamaOpen] = useState(false)
   const scrollRef = useRef<HTMLDivElement>(null)
-  const inputRef = useRef<HTMLInputElement>(null)
+  const inputRef = useRef<HTMLTextAreaElement>(null)
   const [sessionId, setSessionId] = useState("")
 
   useEffect(() => {
@@ -45,13 +44,7 @@ export default function ChatPage() {
 
   useEffect(() => {
     if (scrollRef.current) {
-      // Find the actual scroll viewport inside `ScrollArea`
-      const viewport = scrollRef.current.querySelector('[data-radix-scroll-area-viewport]') as HTMLDivElement
-      if (viewport) {
-        viewport.scrollTop = viewport.scrollHeight
-      } else {
-        scrollRef.current.scrollTop = scrollRef.current.scrollHeight
-      }
+      scrollRef.current.scrollIntoView({ behavior: "smooth" })
     }
   }, [messages, isTyping])
 
@@ -154,7 +147,7 @@ export default function ChatPage() {
     }
   }
 
-  function handleKeyDown(e: React.KeyboardEvent) {
+  function handleKeyDown(e: React.KeyboardEvent<HTMLTextAreaElement>) {
     if (e.key === "Enter" && !e.shiftKey) {
       e.preventDefault()
       handleSend()
@@ -215,9 +208,9 @@ export default function ChatPage() {
       )}
 
       {/* Chat container */}
-      <Card className="flex h-[calc(100vh-140px)] flex-col border-border md:h-[65vh] w-full max-w-full">
-        <ScrollArea className="flex-1 p-2 sm:p-4" ref={scrollRef}>
-          <div className="flex flex-col gap-4">
+      <Card className="flex flex-col border-border w-full max-w-full overflow-hidden shadow-sm">
+        <div className="flex-1 p-4 pb-8">
+          <div className="flex flex-col gap-6">
             {messages.map((msg) => (
               <div
                 key={msg.id}
@@ -297,26 +290,29 @@ export default function ChatPage() {
                 </div>
               </div>
             )}
+            {/* Native Window auto-scroll target */}
+            <div ref={scrollRef} className="h-4 w-full" />
           </div>
-        </ScrollArea>
+        </div>
 
 
 
         {/* Input */}
-        <div className="flex items-center gap-2 border-t border-border p-4">
-          <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-primary/10">
-            <MessageCircle className="h-4 w-4 text-primary" />
+        <div className="sticky bottom-0 bg-card z-10 flex items-end gap-2 border-t border-border p-4 rounded-b-xl shadow-sm">
+          <div className="flex h-10 w-10 mb-1 shrink-0 items-center justify-center rounded-full bg-primary/10">
+            <MessageCircle className="h-5 w-5 text-primary" />
           </div>
-          <Input
+          <Textarea
             ref={inputRef}
             value={input}
             onChange={(e) => setInput(e.target.value)}
             onKeyDown={handleKeyDown}
-            placeholder="Type your question..."
+            placeholder="Type your question... (Shift+Enter for newline)"
             disabled={isTyping}
-            className="flex-1"
+            className="flex-1 min-h-[44px] max-h-[200px] resize-none overflow-y-auto"
+            rows={1}
           />
-          <Button size="icon" onClick={handleSend} disabled={!input.trim() || isTyping}>
+          <Button size="icon" onClick={handleSend} disabled={!input.trim() || isTyping} className="mb-1 h-10 w-10">
             <Send className="h-4 w-4" />
             <span className="sr-only">Send message</span>
           </Button>
