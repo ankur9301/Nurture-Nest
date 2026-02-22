@@ -278,7 +278,7 @@ export default function ChatPage() {
           </DialogHeader>
           <div className="w-full" style={{ height: 600 }}>
             <iframe
-              src="/api/mamacare"
+              src="https://inartistic-cristopher-certifiable.ngrok-free.dev/conversation"
               className="h-full w-full border-0"
               allow="microphone; camera; autoplay"
               title="MamaCare Voice Assistant"
