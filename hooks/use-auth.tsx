@@ -2,6 +2,7 @@
 
 import { createContext, useContext, useState, useEffect, useCallback, type ReactNode } from "react"
 import type { User } from "@/types"
+import { demoUser } from "@/lib/data/demo-data"
 
 interface AuthContextType {
   user: User | null
@@ -64,12 +65,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       }
       // For demo: create a default user on any login
       const defaultUser: User = {
-        id: "user-1",
-        name: "Demo User",
+        ...demoUser,
         email,
-        dueDate: "2026-07-15",
-        state: "California",
-        riskFactors: [],
         createdAt: new Date().toISOString(),
       }
       persistUser(defaultUser)

@@ -23,75 +23,18 @@ import {
   ChevronUp,
 } from "lucide-react"
 import { cn } from "@/lib/utils"
-
-const channels: CommunityChannel[] = [
-  { id: "general", name: "General", description: "General pregnancy discussions", postCount: 24 },
-  { id: "first-trimester", name: "First Trimester", description: "Weeks 1-12", postCount: 18 },
-  { id: "second-trimester", name: "Second Trimester", description: "Weeks 13-27", postCount: 15 },
-  { id: "third-trimester", name: "Third Trimester", description: "Weeks 28-40", postCount: 21 },
-  { id: "postpartum", name: "Postpartum", description: "After birth support", postCount: 12 },
-  { id: "nutrition", name: "Nutrition", description: "Diet and meal ideas", postCount: 9 },
-]
-
-const initialPosts: CommunityPost[] = [
-  {
-    id: "post-1",
-    channelId: "general",
-    author: "MamaBear2026",
-    isAnonymous: false,
-    content: "Just had my 20-week anatomy scan and everything looks great! Baby is measuring right on track. So relieved!",
-    timestamp: "2026-02-21T10:30:00Z",
-    likes: 14,
-    comments: [
-      { id: "c1", author: "SunnyMom", isAnonymous: false, content: "Congrats! That's such a great milestone.", timestamp: "2026-02-21T11:00:00Z" },
-      { id: "c2", author: "Anonymous", isAnonymous: true, content: "So happy for you! Mine is coming up next week and I'm nervous.", timestamp: "2026-02-21T11:15:00Z" },
-    ],
-  },
-  {
-    id: "post-2",
-    channelId: "general",
-    author: "Anonymous",
-    isAnonymous: true,
-    content: "Has anyone dealt with gestational diabetes? Just got diagnosed and feeling overwhelmed. Any tips for managing blood sugar?",
-    timestamp: "2026-02-20T14:00:00Z",
-    likes: 8,
-    comments: [
-      { id: "c3", author: "HealthyMama", isAnonymous: false, content: "I had it with my first pregnancy. Walking after meals really helped me keep my levels in check. You've got this!", timestamp: "2026-02-20T14:30:00Z" },
-    ],
-  },
-  {
-    id: "post-3",
-    channelId: "nutrition",
-    author: "FitPregnancy",
-    isAnonymous: false,
-    content: "Sharing my go-to smoothie recipe that helped with morning sickness: frozen banana, ginger, coconut water, and a handful of spinach. Game changer!",
-    timestamp: "2026-02-19T09:00:00Z",
-    likes: 22,
-    comments: [],
-  },
-  {
-    id: "post-4",
-    channelId: "first-trimester",
-    author: "NewMomJourney",
-    isAnonymous: false,
-    content: "Week 8 and the fatigue is unreal. I'm sleeping 10+ hours and still exhausted. Please tell me this gets better in the second trimester!",
-    timestamp: "2026-02-18T16:00:00Z",
-    likes: 19,
-    comments: [
-      { id: "c4", author: "SecondTimeMom", isAnonymous: false, content: "It absolutely does! Weeks 14-16 I got a massive energy boost. Hang in there!", timestamp: "2026-02-18T16:45:00Z" },
-      { id: "c5", author: "Anonymous", isAnonymous: true, content: "Same! I'm week 9 and can barely keep my eyes open past 7pm.", timestamp: "2026-02-18T17:00:00Z" },
-    ],
-  },
-]
+import { demoCommunityPosts, getDemoCommunityChannels } from "@/lib/data/demo-data"
 
 export default function CommunityPage() {
   const [selectedChannel, setSelectedChannel] = useState("general")
-  const [posts, setPosts] = useState<CommunityPost[]>(initialPosts)
+  const [posts, setPosts] = useState<CommunityPost[]>(demoCommunityPosts)
   const [newPost, setNewPost] = useState("")
   const [isAnonymous, setIsAnonymous] = useState(false)
   const [expandedComments, setExpandedComments] = useState<Record<string, boolean>>({})
   const [commentInputs, setCommentInputs] = useState<Record<string, string>>({})
   const [sidebarOpen, setSidebarOpen] = useState(false)
+
+  const channels: CommunityChannel[] = getDemoCommunityChannels(posts)
 
   const filteredPosts = posts.filter((p) => p.channelId === selectedChannel)
   const selectedChannelData = channels.find((c) => c.id === selectedChannel)

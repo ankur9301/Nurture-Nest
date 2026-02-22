@@ -23,20 +23,10 @@ import {
   User,
 } from "lucide-react"
 import { cn } from "@/lib/utils"
+import { demoChatQuickPrompts, demoChatSeedMessages } from "@/lib/data/demo-data"
 
 export default function ChatPage() {
-  const [messages, setMessages] = useState<ChatMessage[]>([
-    {
-      id: "welcome",
-      role: "assistant",
-      content:
-        "Hello! I'm your Nurture Nest health assistant. I can help answer general questions about pregnancy, symptoms, and wellness. How can I help you today?",
-      safetyNote:
-        "I provide general information only. Always consult your healthcare provider for personalized medical advice.",
-      escalationFlag: false,
-      timestamp: new Date().toISOString(),
-    },
-  ])
+  const [messages, setMessages] = useState<ChatMessage[]>(demoChatSeedMessages)
   const [input, setInput] = useState("")
   const [isTyping, setIsTyping] = useState(false)
   const [showEscalation, setShowEscalation] = useState(false)
@@ -103,12 +93,7 @@ export default function ChatPage() {
     }
   }
 
-  const quickPrompts = [
-    "What are signs of preeclampsia?",
-    "Is headache normal during pregnancy?",
-    "When should I go to the ER?",
-    "Tips for managing morning sickness",
-  ]
+  const quickPrompts = demoChatQuickPrompts
 
   return (
     <div className="flex flex-col gap-4 pb-24 md:pb-6">

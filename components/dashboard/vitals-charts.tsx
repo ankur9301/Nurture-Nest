@@ -18,17 +18,9 @@ import {
     ResponsiveContainer,
 } from "recharts"
 import { Heart, Wind, Thermometer, Brain, Activity, Moon } from "lucide-react"
+import { demoVitalsData } from "@/lib/data/demo-data"
 
-// --- Hardcoded 7-day vitals data (will be fetched from backend later) ---
-const vitalsData = [
-    { day: "Mon", heartRate: 78, oxygenSaturation: 98, temperature: 97.8, stressScore: 32, respirationRate: 16, sleepHours: 7.5 },
-    { day: "Tue", heartRate: 82, oxygenSaturation: 97, temperature: 98.1, stressScore: 45, respirationRate: 17, sleepHours: 6.2 },
-    { day: "Wed", heartRate: 76, oxygenSaturation: 99, temperature: 97.6, stressScore: 28, respirationRate: 15, sleepHours: 8.0 },
-    { day: "Thu", heartRate: 85, oxygenSaturation: 98, temperature: 98.4, stressScore: 52, respirationRate: 18, sleepHours: 5.8 },
-    { day: "Fri", heartRate: 80, oxygenSaturation: 97, temperature: 98.0, stressScore: 38, respirationRate: 16, sleepHours: 7.1 },
-    { day: "Sat", heartRate: 74, oxygenSaturation: 99, temperature: 97.5, stressScore: 22, respirationRate: 15, sleepHours: 8.5 },
-    { day: "Sun", heartRate: 77, oxygenSaturation: 98, temperature: 97.9, stressScore: 30, respirationRate: 16, sleepHours: 7.8 },
-]
+const vitalsData = demoVitalsData
 
 type VitalKey = "heartRate" | "oxygenSaturation" | "temperature" | "stressScore" | "respirationRate" | "sleepHours"
 

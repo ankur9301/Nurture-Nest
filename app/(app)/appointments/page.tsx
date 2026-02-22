@@ -52,21 +52,21 @@ const appointmentTypeColors: Record<string, string> = {
 }
 
 const specColors: Record<string, string> = {
-  "OB-GYN": "bg-pink-500/10 text-pink-600 dark:text-pink-400",
-  "Midwife": "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400",
-  "Maternal-Fetal Medicine": "bg-violet-500/10 text-violet-600 dark:text-violet-400",
-  "Pediatrician": "bg-sky-500/10 text-sky-600 dark:text-sky-400",
-  "Lactation Consultant": "bg-amber-500/10 text-amber-600 dark:text-amber-400",
-  "Doula": "bg-rose-500/10 text-rose-600 dark:text-rose-400",
+  "OB-GYN": "bg-primary/10 text-primary",
+  "Midwife": "bg-chart-5/10 text-chart-5",
+  "Maternal-Fetal Medicine": "bg-chart-4/10 text-chart-4",
+  "Pediatrician": "bg-chart-2/10 text-chart-2",
+  "Lactation Consultant": "bg-warning/15 text-warning-foreground",
+  "Doula": "bg-accent text-accent-foreground",
 }
 
 const specGradients: Record<string, string> = {
-  "OB-GYN": "from-pink-500 to-rose-500",
-  "Midwife": "from-emerald-500 to-teal-500",
-  "Maternal-Fetal Medicine": "from-violet-500 to-purple-500",
-  "Pediatrician": "from-sky-500 to-blue-500",
-  "Lactation Consultant": "from-amber-500 to-orange-500",
-  "Doula": "from-rose-500 to-pink-500",
+  "OB-GYN": "from-primary to-chart-2",
+  "Midwife": "from-chart-5 to-chart-2",
+  "Maternal-Fetal Medicine": "from-chart-4 to-primary",
+  "Pediatrician": "from-chart-2 to-primary",
+  "Lactation Consultant": "from-warning to-chart-3",
+  "Doula": "from-accent to-primary/80",
 }
 
 const timeSlots = [

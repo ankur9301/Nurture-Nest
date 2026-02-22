@@ -1,4 +1,5 @@
 import type { SymptomLog, RedFlagAlert } from "@/types"
+import { getDemoSymptomHistory } from "@/lib/data/demo-data"
 
 export function checkRedFlags(log: SymptomLog, pregnancyWeek: number): RedFlagAlert[] {
   const alerts: RedFlagAlert[] = []
@@ -76,27 +77,5 @@ export async function mockSaveSymptomLog(log: SymptomLog): Promise<{ success: bo
 
 export async function mockGetSymptomHistory(): Promise<SymptomLog[]> {
   await new Promise((resolve) => setTimeout(resolve, 300))
-
-  const today = new Date()
-  const logs: SymptomLog[] = []
-
-  for (let i = 6; i >= 0; i--) {
-    const date = new Date(today)
-    date.setDate(date.getDate() - i)
-    logs.push({
-      id: `log-${i}`,
-      date: date.toISOString().split("T")[0],
-      headache: Math.random() > 0.7,
-      swelling: Math.random() > 0.8,
-      visionChanges: false,
-      bloodPressureSystolic: 110 + Math.floor(Math.random() * 20),
-      bloodPressureDiastolic: 70 + Math.floor(Math.random() * 15),
-      painLevel: Math.floor(Math.random() * 4),
-      sleepHours: 5 + Math.floor(Math.random() * 4),
-      mood: 3 + Math.floor(Math.random() * 3),
-      energyLevel: 2 + Math.floor(Math.random() * 3),
-    })
-  }
-
-  return logs
+  return getDemoSymptomHistory()
 }
