@@ -119,6 +119,7 @@ export default function ChatPage() {
       const decoder = new TextDecoder()
       let done = false
       let fullText = ""
+      
 
       while (reader && !done) {
         const { value, done: doneReading } = await reader.read()
