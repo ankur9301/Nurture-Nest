@@ -1,8 +1,9 @@
 "use client"
 
 import { useState, useRef, useEffect } from "react"
-import { mockSendMessage } from "@/services/ai-service"
 import type { ChatMessage } from "@/types"
+import { marked } from "marked"
+import DOMPurify from "dompurify"
 import { Card, CardContent } from "@/components/ui/card"
 import {
   Dialog,
@@ -33,10 +34,24 @@ export default function ChatPage() {
   const [mamaOpen, setMamaOpen] = useState(false)
   const scrollRef = useRef<HTMLDivElement>(null)
   const inputRef = useRef<HTMLInputElement>(null)
+  const [sessionId, setSessionId] = useState("")
+
+  useEffect(() => {
+    // Generate a valid UUID on every page refresh to satisfy Postgres schema
+    if (!sessionId) {
+      setSessionId(crypto.randomUUID())
+    }
+  }, [sessionId])
 
   useEffect(() => {
     if (scrollRef.current) {
-      scrollRef.current.scrollTop = scrollRef.current.scrollHeight
+      // Find the actual scroll viewport inside `ScrollArea`
+      const viewport = scrollRef.current.querySelector('[data-radix-scroll-area-viewport]') as HTMLDivElement
+      if (viewport) {
+        viewport.scrollTop = viewport.scrollHeight
+      } else {
+        scrollRef.current.scrollTop = scrollRef.current.scrollHeight
+      }
     }
   }, [messages, isTyping])
 
@@ -55,33 +70,86 @@ export default function ChatPage() {
     setIsTyping(true)
 
     try {
-      const response = await mockSendMessage(userMessage.content)
+      const res = await fetch("/api/chat", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          user_id: sessionId || "123e4567-e89b-12d3-a456-426614174000",
+          message: userMessage.content,
+        }),
+      })
 
-      const assistantMessage: ChatMessage = {
-        id: `msg-${Date.now()}-response`,
-        role: "assistant",
-        content: response.answer,
-        safetyNote: response.safetyNote,
-        escalationFlag: response.escalationFlag,
-        timestamp: new Date().toISOString(),
+      if (!res.ok) {
+        throw new Error("API responded with an error")
       }
 
-      setMessages((prev) => [...prev, assistantMessage])
+      const contentType = res.headers.get("content-type") || ""
 
-      if (response.escalationFlag) {
-        setShowEscalation(true)
+      // If backend returned JSON directly (Pharmacist queued, Sentry alert)
+      if (contentType.includes("application/json")) {
+        const data = await res.json()
+        const isAlert = data.status === "alert"
+        const isPharmacist = data.agent === "pharmacist"
+
+        setIsTyping(false)
+        const assistantMessage: ChatMessage = {
+          id: `msg-${Date.now()}-response`,
+          role: "assistant",
+          content: data.message,
+          escalationFlag: isAlert,
+          safetyNote: isPharmacist ? "Pending Doctor Review" : undefined,
+          timestamp: new Date().toISOString(),
+        }
+        setMessages((prev) => [...prev, assistantMessage])
+        if (isAlert) setShowEscalation(true)
+        return
       }
-    } catch {
+
+      // If backend returned a StreamingResponse (Coach text stream)
+      setIsTyping(false)
+      const responseId = `msg-${Date.now()}-response`
+      setMessages((prev) => [
+        ...prev,
+        {
+          id: responseId,
+          role: "assistant",
+          content: "",
+          timestamp: new Date().toISOString(),
+        },
+      ])
+
+      const reader = res.body?.getReader()
+      const decoder = new TextDecoder()
+      let done = false
+      let fullText = ""
+
+      while (reader && !done) {
+        const { value, done: doneReading } = await reader.read()
+        done = doneReading
+        if (value) {
+          const chunk = decoder.decode(value, { stream: true })
+          fullText += chunk
+          setMessages((prev) =>
+            prev.map((msg) =>
+              msg.id === responseId ? { ...msg, content: fullText } : msg
+            )
+          )
+        }
+      }
+
+    } catch (e) {
+      console.error(e)
       setMessages((prev) => [
         ...prev,
         {
           id: `msg-${Date.now()}-error`,
           role: "assistant",
-          content: "I'm sorry, I encountered an error. Please try again.",
+          content: "I'm sorry, I couldn't reach the AI backend.",
           timestamp: new Date().toISOString(),
         },
       ])
-    } finally {
       setIsTyping(false)
     }
   }
@@ -147,14 +215,14 @@ export default function ChatPage() {
       )}
 
       {/* Chat container */}
-      <Card className="flex h-[60vh] flex-col border-border md:h-[65vh]">
-        <ScrollArea className="flex-1 p-4" ref={scrollRef}>
+      <Card className="flex h-[calc(100vh-140px)] flex-col border-border md:h-[65vh] w-full max-w-full">
+        <ScrollArea className="flex-1 p-2 sm:p-4" ref={scrollRef}>
           <div className="flex flex-col gap-4">
             {messages.map((msg) => (
               <div
                 key={msg.id}
                 className={cn(
-                  "flex gap-3",
+                  "flex gap-2 sm:gap-3 w-full",
                   msg.role === "user" ? "flex-row-reverse" : "flex-row"
                 )}
               >
@@ -175,19 +243,27 @@ export default function ChatPage() {
 
                 <div
                   className={cn(
-                    "flex max-w-[80%] flex-col gap-2",
+                    "flex w-[85%] sm:max-w-[80%] flex-col gap-2",
                     msg.role === "user" ? "items-end" : "items-start"
                   )}
                 >
                   <div
                     className={cn(
-                      "rounded-2xl px-4 py-2.5 text-sm",
+                      "rounded-2xl px-4 py-2.5 text-sm break-words overflow-hidden",
                       msg.role === "user"
                         ? "bg-primary text-primary-foreground"
-                        : "bg-muted text-foreground"
+                        : "bg-muted text-foreground prose prose-sm max-w-none dark:prose-invert"
                     )}
                   >
-                    {msg.content}
+                    {msg.role === "user" ? (
+                      msg.content
+                    ) : (
+                      <div
+                        dangerouslySetInnerHTML={{
+                          __html: DOMPurify.sanitize(marked.parse(msg.content, { async: false }) as string),
+                        }}
+                      />
+                    )}
                   </div>
 
                   {msg.safetyNote && (
@@ -224,23 +300,7 @@ export default function ChatPage() {
           </div>
         </ScrollArea>
 
-        {/* Quick prompts */}
-        {messages.length <= 1 && (
-          <div className="flex flex-wrap gap-2 border-t border-border px-4 py-3">
-            {quickPrompts.map((prompt) => (
-              <button
-                key={prompt}
-                onClick={() => {
-                  setInput(prompt)
-                  inputRef.current?.focus()
-                }}
-                className="rounded-full border border-border bg-card px-3 py-1.5 text-xs text-muted-foreground transition-colors hover:bg-accent hover:text-accent-foreground"
-              >
-                {prompt}
-              </button>
-            ))}
-          </div>
-        )}
+
 
         {/* Input */}
         <div className="flex items-center gap-2 border-t border-border p-4">
