@@ -28,7 +28,7 @@ const navItems = [
   { href: "/chat", label: "AI Chat", icon: MessageCircle },
   { href: "/appointments", label: "Appointments", icon: CalendarDays },
   { href: "/community", label: "Community", icon: Users },
-  { href: "/insights", label: "Insights", icon: BarChart3 },
+  // { href: "/insights", label: "Insights", icon: BarChart3 },
 ]
 
 export function AppShell({ children }: { children: React.ReactNode }) {
