@@ -84,27 +84,26 @@ export default function SymptomsPage() {
   useEffect(() => {
     if (!session) return
 
-    async function loadFitness() {
+    async function loadSleep() {
       try {
-        // const res = await fetch("/api/fitness", { cache: "no-store" })
+        const res = await fetch(
+          `/api/fitness/sleep/week?offset=${weekOffset}`,
+          { cache: "no-store" }
+        )
+
         if (!res.ok) return
 
-        const raw = await res.json()
-        const parsed = parseFitnessData(raw)
-        
+        const data = await res.json()
+        console.log("SLEEP WEEK RAW:", data.week)
 
-        // store both raw + parsed
-        setFitnessData(raw, parsed)
-        
-
-        console.log("✅ Fitness (parsed week) stored in zustand:", parsed)
+        setFitnessData({}, { week: data.week })
       } catch (err) {
-        console.error("Fitness fetch failed", err)
+        console.error("Sleep fetch failed", err)
       }
     }
 
-    loadFitness()
-  }, [session, setFitnessData])
+    loadSleep()
+  }, [session, setFitnessData, weekOffset])
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault()
@@ -427,7 +426,7 @@ export default function SymptomsPage() {
               )}
             </CardContent>
           </Card>
-          <Card className="border-border">
+          {/* <Card className="border-border">
             <CardHeader>
               <CardTitle className="flex items-center gap-2 text-sm text-foreground">
                 <Moon className="h-4 w-4 text-primary" />
@@ -457,7 +456,7 @@ export default function SymptomsPage() {
                 </ResponsiveContainer>
               )}
             </CardContent>
-          </Card>
+          </Card> */}
         </div>
       </div>
     </div>
