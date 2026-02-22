@@ -35,6 +35,7 @@ export default function ChatPage() {
   const scrollRef = useRef<HTMLDivElement>(null)
   const inputRef = useRef<HTMLInputElement>(null)
   const [sessionId, setSessionId] = useState("")
+  
 
   useEffect(() => {
     // Generate a valid UUID on every page refresh to satisfy Postgres schema
