@@ -3,19 +3,20 @@
 import { useState } from "react"
 import { useRouter } from "next/navigation"
 import Link from "next/link"
-import { useAuth } from "@/hooks/use-auth"
+// import { useAuth } from "@/hooks/use-auth"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Loader2, Heart } from "lucide-react"
+import { signIn } from "next-auth/react"
 
 export default function LoginPage() {
   const [email, setEmail] = useState("")
   const [password, setPassword] = useState("")
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [error, setError] = useState("")
-  const { login } = useAuth()
+  // const { login } = useAuth()
   const router = useRouter()
   
 
@@ -92,6 +93,16 @@ export default function LoginPage() {
                 ) : (
                   "Sign in"
                 )}
+              </Button>
+              <Button
+                type="button"
+                variant="outline"
+                className="w-full mt-3"
+                onClick={() =>
+                  signIn("google", { callbackUrl: "/dashboard" })
+                }
+              >
+                Sign in with Google
               </Button>
             </form>
 

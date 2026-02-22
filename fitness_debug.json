@@ -1,0 +1,323 @@
+{
+  "last_updated": "2026-02-22T12:24:38.588Z",
+  "week_range": {
+    "start": "2026-02-16T05:00:00.000Z",
+    "end": "2026-02-22T05:00:00.000Z"
+  },
+  "raw": {
+    "bucket": [
+      {
+        "startTimeMillis": "1771218000000",
+        "endTimeMillis": "1771304400000",
+        "dataset": [
+          {
+            "dataSourceId": "derived:com.google.step_count.delta:com.google.android.gms:aggregated",
+            "point": [
+              {
+                "startTimeNanos": "1771218000000000000",
+                "endTimeNanos": "1771304399000000000",
+                "dataTypeName": "com.google.step_count.delta",
+                "originDataSourceId": "derived:com.google.step_count.delta:com.google.fitkit:apple:iphone:777337d3:top_level",
+                "value": [
+                  {
+                    "intVal": 756,
+                    "mapVal": []
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "dataSourceId": "derived:com.google.sleep.segment:com.google.android.gms:merged",
+            "point": []
+          },
+          {
+            "dataSourceId": "derived:com.google.heart_rate.summary:com.google.android.gms:aggregated",
+            "point": [
+              {
+                "startTimeNanos": "1771218059000000000",
+                "endTimeNanos": "1771304399000000000",
+                "dataTypeName": "com.google.heart_rate.summary",
+                "originDataSourceId": "derived:com.google.heart_rate.bpm:com.google.fitkit:apple:iphone:777337d3:top_level",
+                "value": [
+                  {
+                    "fpVal": 85.00590687977763,
+                    "mapVal": []
+                  },
+                  {
+                    "fpVal": 119,
+                    "mapVal": []
+                  },
+                  {
+                    "fpVal": 65,
+                    "mapVal": []
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "startTimeMillis": "1771304400000",
+        "endTimeMillis": "1771390800000",
+        "dataset": [
+          {
+            "dataSourceId": "derived:com.google.step_count.delta:com.google.android.gms:aggregated",
+            "point": [
+              {
+                "startTimeNanos": "1771304400000000000",
+                "endTimeNanos": "1771389599000000000",
+                "dataTypeName": "com.google.step_count.delta",
+                "originDataSourceId": "derived:com.google.step_count.delta:com.google.fitkit:apple:iphone:777337d3:top_level",
+                "value": [
+                  {
+                    "intVal": 5353,
+                    "mapVal": []
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "dataSourceId": "derived:com.google.sleep.segment:com.google.android.gms:merged",
+            "point": []
+          },
+          {
+            "dataSourceId": "derived:com.google.heart_rate.summary:com.google.android.gms:aggregated",
+            "point": [
+              {
+                "startTimeNanos": "1771304459000000000",
+                "endTimeNanos": "1771390799000000000",
+                "dataTypeName": "com.google.heart_rate.summary",
+                "originDataSourceId": "derived:com.google.heart_rate.bpm:com.google.fitkit:apple:iphone:777337d3:top_level",
+                "value": [
+                  {
+                    "fpVal": 75.77996293722492,
+                    "mapVal": []
+                  },
+                  {
+                    "fpVal": 141,
+                    "mapVal": []
+                  },
+                  {
+                    "fpVal": 56,
+                    "mapVal": []
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "startTimeMillis": "1771390800000",
+        "endTimeMillis": "1771477200000",
+        "dataset": [
+          {
+            "dataSourceId": "derived:com.google.step_count.delta:com.google.android.gms:aggregated",
+            "point": [
+              {
+                "startTimeNanos": "1771390800000000000",
+                "endTimeNanos": "1771475999000000000",
+                "dataTypeName": "com.google.step_count.delta",
+                "originDataSourceId": "derived:com.google.step_count.delta:com.google.fitkit:apple:iphone:777337d3:top_level",
+                "value": [
+                  {
+                    "intVal": 3343,
+                    "mapVal": []
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "dataSourceId": "derived:com.google.sleep.segment:com.google.android.gms:merged",
+            "point": []
+          },
+          {
+            "dataSourceId": "derived:com.google.heart_rate.summary:com.google.android.gms:aggregated",
+            "point": [
+              {
+                "startTimeNanos": "1771390859000000000",
+                "endTimeNanos": "1771477199000000000",
+                "dataTypeName": "com.google.heart_rate.summary",
+                "originDataSourceId": "derived:com.google.heart_rate.bpm:com.google.fitkit:apple:iphone:777337d3:top_level",
+                "value": [
+                  {
+                    "fpVal": 80.17566597173963,
+                    "mapVal": []
+                  },
+                  {
+                    "fpVal": 172,
+                    "mapVal": []
+                  },
+                  {
+                    "fpVal": 66,
+                    "mapVal": []
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "startTimeMillis": "1771477200000",
+        "endTimeMillis": "1771563600000",
+        "dataset": [
+          {
+            "dataSourceId": "derived:com.google.step_count.delta:com.google.android.gms:aggregated",
+            "point": [
+              {
+                "startTimeNanos": "1771477265657977600",
+                "endTimeNanos": "1771563114512397312",
+                "dataTypeName": "com.google.step_count.delta",
+                "originDataSourceId": "derived:com.google.step_count.delta:com.google.fitkit:apple:iphone:777337d3:top_level",
+                "value": [
+                  {
+                    "intVal": 7759,
+                    "mapVal": []
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "dataSourceId": "derived:com.google.sleep.segment:com.google.android.gms:merged",
+            "point": []
+          },
+          {
+            "dataSourceId": "derived:com.google.heart_rate.summary:com.google.android.gms:aggregated",
+            "point": [
+              {
+                "startTimeNanos": "1771477259000000000",
+                "endTimeNanos": "1771556459000000000",
+                "dataTypeName": "com.google.heart_rate.summary",
+                "originDataSourceId": "derived:com.google.heart_rate.bpm:com.google.fitkit:apple:iphone:777337d3:top_level",
+                "value": [
+                  {
+                    "fpVal": 83.22686868686868,
+                    "mapVal": []
+                  },
+                  {
+                    "fpVal": 174,
+                    "mapVal": []
+                  },
+                  {
+                    "fpVal": 57,
+                    "mapVal": []
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "startTimeMillis": "1771563600000",
+        "endTimeMillis": "1771650000000",
+        "dataset": [
+          {
+            "dataSourceId": "derived:com.google.step_count.delta:com.google.android.gms:aggregated",
+            "point": [
+              {
+                "startTimeNanos": "1771564800000000000",
+                "endTimeNanos": "1771649999000000000",
+                "dataTypeName": "com.google.step_count.delta",
+                "originDataSourceId": "derived:com.google.step_count.delta:com.google.fitkit:apple:iphone:777337d3:local_data",
+                "value": [
+                  {
+                    "intVal": 8236,
+                    "mapVal": []
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "dataSourceId": "derived:com.google.sleep.segment:com.google.android.gms:merged",
+            "point": []
+          },
+          {
+            "dataSourceId": "derived:com.google.heart_rate.summary:com.google.android.gms:aggregated",
+            "point": [
+              {
+                "startTimeNanos": "1771564859000000000",
+                "endTimeNanos": "1771649999000000000",
+                "dataTypeName": "com.google.heart_rate.summary",
+                "originDataSourceId": "derived:com.google.heart_rate.bpm:com.google.fitkit:apple:iphone:777337d3:top_level",
+                "value": [
+                  {
+                    "fpVal": 76.24970636598543,
+                    "mapVal": []
+                  },
+                  {
+                    "fpVal": 163,
+                    "mapVal": []
+                  },
+                  {
+                    "fpVal": 54,
+                    "mapVal": []
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "startTimeMillis": "1771650000000",
+        "endTimeMillis": "1771736400000",
+        "dataset": [
+          {
+            "dataSourceId": "derived:com.google.step_count.delta:com.google.android.gms:aggregated",
+            "point": [
+              {
+                "startTimeNanos": "1771650000000000000",
+                "endTimeNanos": "1771735199000000000",
+                "dataTypeName": "com.google.step_count.delta",
+                "originDataSourceId": "derived:com.google.step_count.delta:com.google.fitkit:apple:iphone:777337d3:local_data",
+                "value": [
+                  {
+                    "intVal": 6869,
+                    "mapVal": []
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "dataSourceId": "derived:com.google.sleep.segment:com.google.android.gms:merged",
+            "point": []
+          },
+          {
+            "dataSourceId": "derived:com.google.heart_rate.summary:com.google.android.gms:aggregated",
+            "point": [
+              {
+                "startTimeNanos": "1771650059000000000",
+                "endTimeNanos": "1771736399000000000",
+                "dataTypeName": "com.google.heart_rate.summary",
+                "originDataSourceId": "derived:com.google.heart_rate.bpm:com.google.fitkit:apple:iphone:777337d3:top_level",
+                "value": [
+                  {
+                    "fpVal": 83.52362751911049,
+                    "mapVal": []
+                  },
+                  {
+                    "fpVal": 164,
+                    "mapVal": []
+                  },
+                  {
+                    "fpVal": 59,
+                    "mapVal": []
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}
