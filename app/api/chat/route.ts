@@ -10,7 +10,9 @@ export async function POST(req: Request) {
             headers: {
                 "Content-Type": "application/json",
                 // Tells ngrok to not serve the HTML warning page
-                "ngrok-skip-browser-warning": "true",
+                "ngrok-skip-browser-warning": "69420",
+                "User-Agent": "NurtureNest-App",
+                "Accept": "application/json, text/event-stream",
             },
             body: JSON.stringify(body),
         });

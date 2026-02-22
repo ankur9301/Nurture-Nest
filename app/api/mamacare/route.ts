@@ -5,7 +5,8 @@ export async function GET(req: NextRequest) {
     "https://inartistic-cristopher-certifiable.ngrok-free.dev/conversation",
     {
       headers: {
-        "ngrok-skip-browser-warning": "true",
+        "ngrok-skip-browser-warning": "69420",
+        "User-Agent": "NurtureNest-App",
       },
     }
   )

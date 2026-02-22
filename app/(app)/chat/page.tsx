@@ -31,10 +31,11 @@ export default function ChatPage() {
   const [isTyping, setIsTyping] = useState(false)
   const [showEscalation, setShowEscalation] = useState(false)
   const [mamaOpen, setMamaOpen] = useState(false)
+  const [medicineOpen, setMedicineOpen] = useState(false)
   const scrollRef = useRef<HTMLDivElement>(null)
   const inputRef = useRef<HTMLTextAreaElement>(null)
   const [sessionId, setSessionId] = useState("")
-  
+
 
   useEffect(() => {
     // Generate a valid UUID on every page refresh to satisfy Postgres schema
@@ -166,13 +167,23 @@ export default function ChatPage() {
             Ask questions about your pregnancy, symptoms, and wellness
           </p>
         </div>
-        <Button
-          size="sm"
-          className="gap-2 rounded-lg shadow-sm hover:shadow-md transition-all"
-          onClick={() => setMamaOpen(true)}
-        >
-          🎙️ Talk to MamaCare
-        </Button>
+        <div className="flex gap-2">
+          <Button
+            size="sm"
+            className="gap-2 rounded-lg shadow-sm hover:shadow-md transition-all"
+            onClick={() => setMamaOpen(true)}
+          >
+            🎙️ Talk to MamaCare
+          </Button>
+          <Button
+            size="sm"
+            variant="outline"
+            className="gap-2 rounded-lg shadow-sm hover:shadow-md transition-all"
+            onClick={() => setMedicineOpen(true)}
+          >
+            💊 Medicine Analyzer
+          </Button>
+        </div>
       </div>
 
       {/* Escalation banner */}
@@ -339,6 +350,25 @@ export default function ChatPage() {
               className="h-full w-full border-0"
               allow="microphone; camera; autoplay"
               title="MamaCare Voice Assistant"
+            />
+          </div>
+        </DialogContent>
+      </Dialog>
+
+      {/* Medicine Analyzer Popup */}
+      <Dialog open={medicineOpen} onOpenChange={setMedicineOpen}>
+        <DialogContent className="sm:max-w-[520px] p-0 overflow-hidden">
+          <DialogHeader className="px-6 pt-5 pb-3">
+            <DialogTitle className="flex items-center gap-2 text-foreground">
+              💊 Medicine Analyzer
+            </DialogTitle>
+          </DialogHeader>
+          <div className="w-full" style={{ height: 600 }}>
+            <iframe
+              src="https://inartistic-cristopher-certifiable.ngrok-free.dev/medicine-scan"
+              className="h-full w-full border-0"
+              allow="camera; microphone"
+              title="Medicine Analyzer"
             />
           </div>
         </DialogContent>
